@@ -6,26 +6,29 @@ import { Eye } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { eventsData } from "../../../../data/eventsData";
 
 export const EventsSection = () => {
-    const [events, setEvents] = useState<TEvent[]>([]);
-    const [loading, setLoading] = useState(true);
+    // const [events, setEvents] = useState<TEvent[]>([]);
+    // const [loading, setLoading] = useState(true);
 
-    useEffect(() => {
-        async function fetchEvents() {
-            try {
-                const res = await fetch("/api/events");
-                const data = await res.json();
-                setEvents(data);
-            } catch (error) {
-                console.error(error);
-            } finally {
-                setLoading(false);
-            }
-        }
+    // useEffect(() => {
+    //     async function fetchEvents() {
+    //         try {
+    //             const res = await fetch("/api/events");
+    //             const data = await res.json();
+    //             setEvents(data);
+    //         } catch (error) {
+    //             console.error(error);
+    //         } finally {
+    //             setLoading(false);
+    //         }
+    //     }
 
-        fetchEvents();
-    }, []);
+    //     fetchEvents();
+    // }, []);
+
+    const loading = false;
 
     if (loading) return <p className="text-center mt-10">Loading events...</p>;
     return (
@@ -34,7 +37,7 @@ export const EventsSection = () => {
                 Upcoming Events
             </h2>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-                {events.slice(0, 3).map((event: TEvent) => (
+                {eventsData.slice(0, 3).map((event: TEvent) => (
                     <div
                         key={event.id}
                         className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300 relative"

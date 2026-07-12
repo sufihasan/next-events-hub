@@ -71,9 +71,9 @@ export default function Header() {
                 {/* Desktop Navigation */}
                 <nav className="hidden md:flex items-center gap-6">
                     {menuItems.map((item) => (
-                        <Link href={item.url}>
+                        <Link key={item.url} href={item.url}>
                             <button
-                                key={item.url}
+
                                 className="text-sm font-medium transition-colors hover:text-primary"
                             >
                                 {item.title}
@@ -127,9 +127,9 @@ export default function Header() {
                             {/* Mobile Navigation */}
                             <nav className="flex flex-col gap-2">
                                 {menuItems.map((item) => (
-                                    <Link href={item.url}>
+                                    <Link key={item.url} href={item.url}>
                                         <button
-                                            key={item.url}
+
                                             className="text-left px-3 py-2 rounded-md hover:bg-accent transition-colors"
                                         >
                                             {item.title}

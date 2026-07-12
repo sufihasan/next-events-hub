@@ -1,3 +1,4 @@
+import { TEvent } from "@/types/events";
 
 
 export const eventsData: TEvent[] = [
