@@ -2,7 +2,7 @@ import { Calendar, Mail, MapPin } from "lucide-react";
 
 export const ServiceSection = () => {
     return (
-        <section className="px-8 py-20 bg-gray-50">
+        <section className="px-8 py-20 bg-gray-50 border border-green-400">
             <h2 className="text-3xl font-semibold mb-12 text-center">Our Features</h2>
             <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
                 <div className="flex flex-col items-center p-6 rounded-xl shadow hover:shadow-lg transition bg-white">
