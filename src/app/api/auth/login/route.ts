@@ -18,6 +18,8 @@ async function POST(req: NextRequest, res: NextResponse) {
             )
         }
 
+        // compare password
+
     } catch (err) {
         console.log(err);
     }
