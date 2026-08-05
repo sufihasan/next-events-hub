@@ -16,9 +16,9 @@ import {
     FieldLabel,
 } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { setToken } from "@/lib/token";
+// import { setToken } from "@/lib/token";
 import { Eye, EyeOff } from "lucide-react";
-import { signIn } from "next-auth/react";
+// import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React from "react";
@@ -48,7 +48,7 @@ export default function LoginPage() {
         const result = await res.json();
 
         if (result.token) {
-            setToken(result.token);
+            // setToken(result.token);
             alert("Login successful!");
             router.push("/");
         } else {
