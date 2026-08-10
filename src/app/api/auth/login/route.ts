@@ -28,6 +28,8 @@ async function POST(req: NextRequest, res: NextResponse) {
                 { status: 401 })
         }
 
+        // generate jwt
+
     } catch (err) {
         console.log(err);
     }
