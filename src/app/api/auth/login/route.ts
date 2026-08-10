@@ -1,5 +1,6 @@
 import { mongoConnect } from "@/lib/mongoConnect";
 import { NextRequest, NextResponse } from "next/server";
+import * as bcrypt from "bcrypt";
 
 async function POST(req: NextRequest, res: NextResponse) {
     try {
@@ -19,6 +20,13 @@ async function POST(req: NextRequest, res: NextResponse) {
         }
 
         // compare password
+        const isPasswordValid = await bcrypt.compare(password, user.password)
+
+        if (isPasswordValid) {
+            return NextResponse.json(
+                { error: 'invalid credentials' },
+                { status: 401 })
+        }
 
     } catch (err) {
         console.log(err);
