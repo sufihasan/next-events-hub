@@ -1,8 +1,14 @@
 import { mongoConnect } from "@/lib/mongoConnect";
 import { NextRequest, NextResponse } from "next/server";
 import * as bcrypt from "bcrypt";
+import jwt from "jsonwebtoken";
 
-async function POST(req: NextRequest, res: NextResponse) {
+const JWT_SECRET = process.env.JWT_SECRET as string;
+if (!JWT_SECRET) {
+    throw new Error('no jwt secret found');
+}
+
+export async function POST(req: NextRequest, res: NextResponse) {
     try {
         const { client, db } = mongoConnect();
         const { email, password } = await req.json();
@@ -29,6 +35,24 @@ async function POST(req: NextRequest, res: NextResponse) {
         }
 
         // generate jwt
+        const token = jwt.sign({
+            id: user._id.toString(), email: user.email, role: user.role
+        }, JWT_SECRET,
+            {
+                expiresIn: "7d"
+            })
+
+        const res = NextResponse.json({
+            message: "login successfull",
+            token,
+            id: user._id,
+            userName: user.Username,
+            email
+        })
+
+        client.close();
+
+        return res;
 
     } catch (err) {
         console.log(err);
